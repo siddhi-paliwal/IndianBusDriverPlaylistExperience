@@ -1,9 +1,10 @@
 [
-  { "title": "Ek Dilruba Hai", "artist": "Udit Narayan", "duration": "6:48" },
-  { "title": "Kaash Kahin Aisa Hota", "artist": "Kumar Sanu", "duration": "5:05" },
-  { "title": "Chura Ke Dil Mera", "artist": "Alka Yagnik, Kumar Sanu", "duration": "7:48" },
-  { "title": "Raah Mein Unse Mulaqat", "artist": "Kumar Sanu, Alka Yagnik", "duration": "8:39" },
-  { "title": "Mera Dil Bhi Kitna Pagal Hai", "artist": "Kumar Sanu, Alka Yagnik", "duration": "5:24" },
-  { "title": "Aaye Ho Meri Zindagi Mein", "artist": "Udit Narayan", "duration": "6:02" },
-  { "title": "Tere Ishq Mein Naachenge", "artist": "Kumar Sanu, Alisha Chinai, Sapna Mukherjee", "duration": "8:14" }
+  { "title": "Ek Dilruba Hai", "artist": "Udit Narayan", "duration": "6:48", "uri": "spotify:track:6Bced39JHV3XanQlG76ZZL" },
+  { "title": "Kaash Kahin Aisa Hota", "artist": "Kumar Sanu", "duration": "5:05", "uri": "spotify:track:1jloedPfCUrw9ApwSKKGAb" },
+  { "title": "Chura Ke Dil Mera", "artist": "Alka Yagnik, Kumar Sanu", "duration": "7:48", "uri": "spotify:track:7rwZD6MHLSuF2d9h5bnZPz" },
+  { "title": "Raah Mein Unse Mulaqat", "artist": "Kumar Sanu, Alka Yagnik", "duration": "8:39", "uri": "spotify:track:1ZcluxOLEoQEZHp8qsHVe2" },
+  { "title": "Mera Dil Bhi Kitna Pagal Hai", "artist": "Kumar Sanu, Alka Yagnik", "duration": "5:24", "uri": "spotify:track:5doN1AbRIHIgpGMtRAjqRn" },
+  { "title": "Aaye Ho Meri Zindagi Mein", "artist": "Udit Narayan", "duration": "6:02", "uri": "spotify:track:3jNAbt95cAN8Z3LzMPfoUp" },
+  { "title": "Ho Gaya Hai Tujhko To Pyar Sajna", "artist": "Udit Narayan, Kavita Krishnamurthy", "duration": "--:--", "uri": "spotify:track:2MjnGtsgfqllql2ndWdGn8" },
+  { "title": "Tu Pyar Hai Kisi Aur Ka", "artist": "Kumar Sanu, Sadhana Sargam", "duration": "--:--", "uri": "spotify:track:30rlIsmzrbG0iW5DgSQggb" }
 ]

@@ -1,6 +1,6 @@
 /* Talkies Express — radio console logic.
-   No in-browser audio: the console simulates a "now playing" dial locally
-   (LCD, marquee, transport state) while the real listening happens on Spotify. */
+   Play/pause drive real audio through js/spotify.js (Spotify iFrame API);
+   this file renders the LCD/marquee/transport UI and reflects playback state. */
 (function () {
   "use strict";
 
@@ -79,12 +79,22 @@
   }
 
   function togglePlay() {
-    setPlaying(!playing);
+    if (window.TalkiesSpotify && window.TalkiesSpotify.isReady()) {
+      window.TalkiesSpotify.togglePlay();
+    }
+  }
+
+  function syncCurrentTrackToSpotify(autoplay) {
+    var t = currentTrack();
+    if (t && t.uri && window.TalkiesSpotify) {
+      window.TalkiesSpotify.loadTrack(t.uri, autoplay);
+    }
   }
 
   function step(delta) {
     currentIndex = (currentIndex + delta + order.length) % order.length;
     renderTrack();
+    syncCurrentTrackToSpotify(playing);
   }
 
   function shuffleRoute() {
@@ -112,6 +122,13 @@
 
   function bindControls() {
     els.playBtn.addEventListener("click", togglePlay);
+
+    window.addEventListener("talkies:spotify-ready", function () {
+      els.playBtn.disabled = false;
+    });
+    window.addEventListener("talkies:spotify-playback", function (e) {
+      setPlaying(!e.detail.isPaused);
+    });
     els.mixBtn.addEventListener("click", shuffleRoute);
     els.prevBtns.forEach ? els.prevBtns.forEach(function (b) { b.addEventListener("click", function () { step(-1); }); })
       : Array.prototype.forEach.call(els.prevBtns, function (b) { b.addEventListener("click", function () { step(-1); }); });
@@ -140,6 +157,15 @@
     order = tracks.map(function (_, i) { return i; });
     bindControls();
     renderTrack();
+
+    if (window.TalkiesSpotify && window.TalkiesSpotify.isReady()) {
+      syncCurrentTrackToSpotify(false);
+    } else {
+      window.addEventListener("talkies:spotify-ready", function onReady() {
+        window.removeEventListener("talkies:spotify-ready", onReady);
+        syncCurrentTrackToSpotify(false);
+      });
+    }
   }
 
   window.TalkiesConsole = { init: init };
