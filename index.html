@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talkies Express — a bus driver's Bollywood jukebox</title>
+<meta name="description" content="An endless highway, a retro FM radio, and a route full of 90s Bollywood classics. Hop on.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚌</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="masthead">
+    <span class="masthead-mark">🚌</span>
+    <span class="masthead-name">Talkies Express</span>
+    <span class="masthead-tag">now touring the FM dial</span>
+  </header>
+
+  <main class="console" role="region" aria-label="Talkies Express music console">
+
+    <section class="radio" aria-label="Radio player">
+      <div class="radio-badge">TALKIES&nbsp;EXPRESS</div>
+
+      <div class="radio-body">
+        <button class="knob knob-left" type="button" data-action="prev" aria-label="Previous track"></button>
+
+        <div class="lcd">
+          <div class="lcd-row lcd-row-top">
+            <span class="lcd-freq" id="lcdFreq">FM 106.4</span>
+            <span class="lcd-state" id="lcdState">PAUSED</span>
+          </div>
+          <div class="lcd-row lcd-row-track">
+            <div class="marquee" id="marquee">
+              <span id="trackText">Press play to board — Talkies Express</span>
+            </div>
+          </div>
+          <div class="lcd-row lcd-row-sub">
+            <span id="lcdSub">on this route: 7 songs</span>
+          </div>
+        </div>
+
+        <button class="knob knob-right" type="button" data-action="next" aria-label="Next track"></button>
+      </div>
+
+      <div class="buttons" role="group" aria-label="Transport controls">
+        <button type="button" class="btn btn-prev" data-action="prev" aria-label="Previous track">
+          <span aria-hidden="true">◄◄</span>
+        </button>
+        <button type="button" class="btn btn-play" data-action="playpause" aria-label="Play or pause" aria-pressed="false">
+          <span aria-hidden="true" id="playIcon">►</span>
+        </button>
+        <button type="button" class="btn btn-next" data-action="next" aria-label="Next track">
+          <span aria-hidden="true">►►</span>
+        </button>
+        <button type="button" class="btn btn-mix" data-action="shuffle" aria-label="Shuffle route" aria-pressed="false">
+          <span aria-hidden="true">MIX</span>
+        </button>
+      </div>
+
+      <p class="radio-footnote">
+        Dial it in for free — for the real ride with sound,
+        <a id="spotifyInline" href="https://open.spotify.com/playlist/11DEvaQwXynBLvLKCrIvvx?si=03JJRYLZSJe4bvOrba6zQw" target="_blank" rel="noopener">open in Spotify</a>.
+      </p>
+    </section>
+
+    <section class="cluster" aria-label="Instrument cluster">
+      <div class="gauge gauge-time">
+        <span class="gauge-label">local time</span>
+        <span class="gauge-value" id="clockValue">00:00:00</span>
+      </div>
+      <div class="gauge gauge-speed">
+        <span class="gauge-label">speed</span>
+        <span class="gauge-value"><span id="speedValue">0</span><span class="gauge-unit">km/hr</span></span>
+      </div>
+      <div class="gauge gauge-listeners">
+        <span class="gauge-label">on board</span>
+        <span class="gauge-value gauge-listeners-text" id="listenerValue">1 traveller is listening</span>
+      </div>
+      <a class="spotify-btn" id="spotifyBtn" href="https://open.spotify.com/playlist/11DEvaQwXynBLvLKCrIvvx?si=03JJRYLZSJe4bvOrba6zQw" target="_blank" rel="noopener">
+        Open route on Spotify ↗
+      </a>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/background.js"></script>
+<script src="js/console.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
